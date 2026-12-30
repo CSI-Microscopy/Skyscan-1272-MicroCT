@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSI Microscopy — SkyScan 1272 rotation step calculator</title>
+    <meta name="description" content="Plan a SkyScan 1272 micro-CT scan. Compare binning, field of view, angular sampling and estimated scan time with an interactive rotating leaf.">
+    <link rel="canonical" href="https://csi-microscopy.github.io/Skyscan-1272-MicroCT/rotation-step.html">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0A716E">
+    <!-- Use the same saved theme as the instrument guide before first paint. -->
+    <script>
+        try { var t = localStorage.getItem('csi-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:image" content="https://csi-microscopy.github.io/assets/brand/csi-og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CSI, Center for Scientific Imaging, logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/guide.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/rotation-step/calculator.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://csi-microscopy.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://csi-microscopy.github.io/#startup-shutdown-guides"},{"@type":"ListItem","position":3,"name":"SkyScan 1272","item":"https://csi-microscopy.github.io/Skyscan-1272-MicroCT/"},{"@type":"ListItem","position":4,"name":"Rotation step","item":"https://csi-microscopy.github.io/Skyscan-1272-MicroCT/rotation-step.html"}]}</script>
+</head>
+<body>
+    <nav class="navbar nav-long" aria-label="Main navigation">
+        <a class="brand" href="https://csi-microscopy.github.io/">
+            <img class="brand-logo" src="https://csi-microscopy.github.io/assets/brand/csi-mark.png" alt="" width="177" height="120">
+            <span class="brand-text">CSI Microscopy <small>Faculty of Agriculture · HUJI</small></span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        <div class="nav-links" id="nav-links">
+            <div class="nav-group">
+                <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-g-start"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> <span class="text">Get started</span> <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i></button>
+                <div class="nav-sub" id="nav-g-start">
+                    <a href="https://csi-microscopy.github.io/#start-here"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> <span class="text">Start here</span></a>
+                    <a href="https://csi-microscopy.github.io/modalities.html"><i class="fa-solid fa-signs-post" aria-hidden="true"></i> <span class="text">Choosing a microscope</span></a>
+                    <a href="https://csi-microscopy.github.io/basics.html"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> <span class="text">Microscopy basics</span></a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-g-resources"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> <span class="text">Resources</span> <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i></button>
+                <div class="nav-sub" id="nav-g-resources">
+                    <a href="https://csi-microscopy.github.io/#startup-shutdown-guides"><i class="fa-solid fa-book" aria-hidden="true"></i> <span class="text">Instrument guides</span></a>
+                    <a href="https://csi-microscopy.github.io/#software"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> <span class="text">Software</span></a>
+                    <a href="https://csi-microscopy.github.io/#data-handling-tools"><i class="fa-solid fa-database" aria-hidden="true"></i> <span class="text">Data tools</span></a>
+                    <a href="https://csi-microscopy.github.io/#learning"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> <span class="text">Learning</span></a>
+                </div>
+            </div>
+            <div class="nav-group">
+                <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-g-unit"><i class="fa-solid fa-users" aria-hidden="true"></i> <span class="text">The unit</span> <i class="fa-solid fa-chevron-down nav-caret" aria-hidden="true"></i></button>
+                <div class="nav-sub" id="nav-g-unit">
+                    <a href="https://csi-microscopy.github.io/#contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span class="text">Meet the team</span></a>
+                    <a href="https://csi-microscopy.github.io/publications.html"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> <span class="text">Publications</span></a>
+                    <a href="https://csi-microscopy.github.io/#contributing"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> <span class="text">Contributing</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="guide-nav">
+            <nav class="crumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="https://csi-microscopy.github.io/">Home</a></li>
+                    <li><a href="https://csi-microscopy.github.io/#startup-shutdown-guides">Guides</a></li>
+                    <li><a href="./">SkyScan 1272</a></li>
+                    <li><span aria-current="page">Rotation step</span></li>
+                </ol>
+            </nav>
+            <nav class="subnav" aria-label="SkyScan 1272">
+                <span class="subnav-name">SkyScan 1272</span>
+                <a href="./">Guide</a>
+                <a href="manuals/">Manuals</a>
+                <a href="rotation-step.html" class="active" aria-current="page">Rotation step</a>
+                <a href="phase-retrieval.html">Phase retrieval</a>
+            </nav>
+        </div>
+
+        <div id="scanPlanner">
+<header>
+<div class="eyebrow">SkyScan 1272 · Scan planning</div>
+<h1>Rotation step calculator</h1>
+<p>Set a maximum pixel size and compare formats at a fixed field of view. <a href="#leafDemo">Rotate a mitten leaf</a> to see how the sample fits as it turns.</p>
+</header>
+<div class="grid">
+<section class="scan-panel">
+<h2>Scan settings</h2>
+<label for="px">Target pixel size · maximum (µm/px)</label>
+<input id="px" type="number" min="0" step="any" value="5" inputmode="decimal" required>
+<label for="d">Maximum rotating diameter (mm)</label>
+<input id="d" type="number" min="0" step="any" value="5" inputmode="decimal" placeholder="Use full image width">
+<div class="hint">5 mm is an example. Enter twice the largest distance from the rotation axis, or clear this field to use the full image width.</div>
+<label for="height">Sample height (mm, optional)</label>
+<input id="height" type="number" min="0" step="any" placeholder="If full height must fit in one scan">
+<label for="margin">Extra field of view (%)</label>
+<input id="margin" type="number" min="0" max="100" step="any" value="5">
+<div class="hint">Allow spare field of view for alignment. Applied to diameter and height, not to the angular sampling formula.</div>
+<label for="lock">Fixed acquisition geometry</label>
+<select id="lock">
+<option value="plan" selected>Estimate from sample fit</option>
+<option value="pitch">Calibrated 1×1 pixel size</option>
+<option value="width">Measured full-frame width</option>
+</select>
+<div id="pitchBox" hidden>
+<label for="pitch">1×1 pitch at sample (µm/px)</label>
+<input type="number" id="pitch" step="any" min="0">
+</div>
+<div id="widthBox" hidden>
+<label for="width">1×1 field width at sample (mm)</label>
+<input type="number" id="width" step="any" min="0">
+</div>
+<div class="hint" id="lockHint">
+</div>
+<label>
+<input style="width:auto" type="checkbox" id="autoFormat" checked> Automatically choose smallest fitting format</label>
+<div class="hint" id="autoHint">
+</div>
+<label for="bin">Pixel format and binning (manual selection overrides auto)</label>
+<select id="bin">
+<option value="1">4904 × 3280 · 1×1 (4K)</option>
+<option value="2" selected>2452 × 1640 · 2×2 (2K)</option>
+<option value="3">1632 × 1092 · 3×3</option>
+<option value="4">1224 × 820 · 4×4 (1K)</option>
+</select>
+<label for="camera">Camera position (reference only)</label>
+<select id="camera">
+<option value="">Unknown</option>
+<option>Near</option>
+<option>Middle</option>
+<option>Far</option>
+</select>
+<div class="hint" id="cameraHint">
+</div>
+<details id="options">
+<summary>Advanced settings</summary>
+<label for="mode">Sampling guideline</label>
+<select id="mode">
+<option value="practical">Practical · 360°/n</option>
+<option value="bruker">Denser · MCT-122</option>
+<option value="nyquist">Crowther · parallel beam</option>
+</select>
+<label for="increment">Instrument step increment (degrees, optional)</label>
+<input id="increment" type="number" step="any" min="0" placeholder="e.g. 0.01">
+<div class="hint">Blank uses 0.001° for planning. Enter your scanner’s actual increment if known. The 1272 manual lists 0.01° as the minimum rotating step.</div>
+<label>
+<input style="width:auto" type="checkbox" id="cap" checked> Apply Bruker’s suggested upper bound</label>
+<p class="hint" id="capinfo">
+</p>
+
+</details>
+<label for="custom">Scan angle (°, optional)</label>
+<input id="custom" type="number" min="1" max="360" step="any" placeholder="180° lower bound if blank">
+<label for="secs">Time per angular position (s, optional)</label>
+<input id="secs" type="number" min="0" step="any" placeholder="Exposure, averaging, movement and readout">
+<div class="hint">Enter a shared estimate, or separate times for each format below from the scanner.</div>
+<button id="reset">Reset example</button>
+</section>
+<section class="scan-panel" id="results" aria-live="polite">
+<div class="result">
+<span id="stepTitle">Suggested rotation step</span>
+<strong id="step">…</strong>
+<span id="modeName">
+</span>
+</div>
+<div id="error" class="error">
+</div>
+<div class="row">
+<span>Smallest fitting format</span>
+<b id="recommended">—</b>
+</div>
+<div class="row">
+<span>Required coverage incl. margin</span>
+<b id="required">
+</b>
+</div>
+<div class="row">
+<span id="fieldTitle">Full-frame FOV</span>
+<b id="fov">
+</b>
+</div>
+<div class="row">
+<span id="basis">
+</span>
+<b id="np">
+</b>
+</div>
+<div class="row">
+<span>Pixel size at sample</span>
+<b id="effective">
+</b>
+</div>
+<div class="row">
+<span>Selected rule before limits</span>
+<b id="raw">
+</b>
+</div>
+<div class="row" id="fullRow">
+<span>Full row · 360°/columns</span>
+<b id="full">
+</b>
+</div>
+<p class="note" id="warning" hidden>
+</p>
+<p class="note" id="guidance">
+</p>
+<details>
+<summary>Compare unrounded estimates</summary>
+<div id="limits">
+</div>
+</details>
+</section>
+</div>
+<details class="scan-panel foot" id="leafDemo">
+  <summary>
+<svg width="23" height="24" viewBox="0 0 24 24" aria-hidden="true">
+<path fill="currentColor" d="M10 21C-1 13 4 1 10 1c6 0 2 12 6 8C23 3 25 16 12 21v2h-2z"/>
+<path fill="none" stroke="white" d="M11 21Q8 12 10 5m0 12q2-2 7-4"/>
+</svg>Visualize scan settings <span>Mitten leaf</span>
+</summary>
+  <p id="leafEmpty" class="hint" hidden>Enter a rotating diameter and valid scan geometry to see the leaf.</p>
+  <div id="leafBody">
+    <div class="leafLayout">
+      <div>
+        <div class="leafLine">
+<strong id="leafFov">
+</strong>
+<span id="leafAngle">
+</span>
+</div>
+        <canvas id="leafScene" width="980" height="656" role="img" aria-label="Curved mitten leaf rotating about its stem in a fixed full frame">
+</canvas>
+        <div class="leafLegend">
+<span id="leafDiameter">
+</span>
+<span id="leafSpan">
+</span>
+</div>
+        <input type="range" id="leafTurn" aria-label="Leaf rotation in degrees" min="0" max="360" step="any" value="0">
+        <div class="leafControls">
+<button type="button" id="leafPlay">Rotate</button>
+<button type="button" id="leafNext">One step</button>
+<button type="button" id="leafZero">Reset angle</button>
+</div>
+      </div>
+      <div class="leafGuide">
+        <h3>What fits as the leaf turns?</h3>
+        <p>Follow the side lobe around the stem. The dashed lines mark the full sweep. Even when the leaf looks narrow, the scan needs room for the entire turn.</p>
+        <p class="hint" id="leafHeight">
+</p>
+        <h3>Same field, different pixels</h3>
+        <div id="leafBins" role="group" aria-label="Select binning manually">
+</div>
+        <div class="leafDetail">
+          <canvas id="leafPixels" width="288" height="288" role="img" aria-label="Illustrative branching vein averaged into larger pixels">
+</canvas>
+          <div>
+<strong id="leafPitch">
+</strong>
+<p class="hint" id="leafPatch">
+</p>
+</div>
+        </div>
+        <p class="hint" id="leafSampling">
+</p>
+      </div>
+    </div>
+    <p class="hint leafFoot">Schematic projection of a sassafras leaf. Rotate freely or advance by one calculated step. Choosing a bin sets the manual format above. The illustration does not affect scan calculations.</p>
+  </div>
+</details>
+<section class="scan-panel foot" id="formatComparison">
+<h2>Compare formats at fixed geometry</h2>
+<p id="formatExplanation" class="hint">
+</p>
+<p class="note" id="timeReco" hidden>
+</p>
+<div class="tableScroll">
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Effective pitch</th>
+<th>Full FOV (mm)</th>
+<th>Step</th>
+<th>Seconds/position</th>
+<th id="countHeader">180° intervals</th>
+<th>Fit / data</th>
+</tr>
+</thead>
+<tbody id="formatRows">
+</tbody>
+</table>
+</div>
+<p class="hint">Time = intervals × seconds per position. Row entries override the shared time. Excludes extra endpoint frames and setup. Select a format name to try that format. With no scan angle entered, comparison intervals assume 180° (a lower bound for 180°+ scans). The smallest fitting format minimizes pixels read per projection; actual speed also depends on exposure, readout, camera geometry, averaging and motion. The scanner must be able to achieve the proposed pixel size.</p>
+</section>
+<section class="scan-panel foot" id="counts">
+<h2>Estimated angular intervals</h2>
+<div id="comparison">
+</div>
+<p class="hint">The 180° row is a lower bound for a short scan. Enter the actual arc from the scanner in Scan settings for a closer estimate. Endpoint frames and overhead can change image counts and timing.</p>
+</section>
+<section class="scan-panel foot" id="practical">
+<div class="eyebrow">SkyScan 1272 · Quick guidance</div>
+<h2 style="margin-top:8px">Choosing a scan range</h2>
+<p>Bruker describes 180° plus the beam opening angle as the standard range. A full turn can reduce artifacts near dense inclusions. The examples below apply that guidance to a pilot scan. Changing the example affects the advice only. <a href="#workflow">MN056</a> · <a href="#manual">Manual §6.4</a>
+</p>
+<div class="grid">
+<div>
+<label for="specimen">Sample example</label>
+<select id="specimen">
+<option value="leaf">Thin leaf / soft plant tissue</option>
+<option value="insect">Dry or fixed insect</option>
+<option value="root">Root / soft tissue, good contrast</option>
+<option value="mixed">Dense inclusion within soft tissue</option>
+</select>
+<label for="stable">Sample stability</label>
+<select id="stable">
+<option value="stable">Stable / securely mounted</option>
+<option value="wet">Fresh, hydrated or prone to drying</option>
+</select>
+<div class="row">
+<span>Suggested upper bound</span>
+<b id="binStep">
+</b>
+</div>
+<div class="row">
+<span>Frames per position</span>
+<b id="avg">
+</b>
+</div>
+<p class="hint">Bruker’s starting guidelines by format. MN056 gives no specific values for 3×3 binning.</p>
+</div>
+<div aria-live="polite">
+<div class="result" style="margin-top:14px">
+<span>Pilot scan range</span>
+<strong id="rangeReco" style="font-size:2.2rem">
+</strong>
+<span id="whyRange">
+</span>
+</div>
+<p id="sampleAdvice">
+</p>
+</div>
+</div>
+<details>
+<summary>Transmission, noise and ring artifacts</summary>
+<p>
+<b>Transmission.</b> Check the most attenuating path through the sample across angles. The <a href="#workflow">1272 workflow</a> suggests 10–50% minimum transmission, targeting about 30% where feasible. Follow the instrument workflow for filter, voltage and flat-field calibration.</p>
+<p>
+<b>Noise.</b> For low signal-to-noise, Bruker suggests trying a smaller angular step for low-density samples or more frame averaging for high-density samples. Both can lengthen a scan.</p>
+<p>
+<b>Rings.</b> Check flat-field references first. Random movement can reduce rings, but Bruker advises against it with unstable samples or very small pixels. The <a href="#manual">manual, p. 40</a> flags possible blur below roughly 3–5 µm.</p>
+</details>
+</section>
+<section class="scan-panel foot">
+<h2>How the calculation works</h2>
+<p>
+<b>Fixed field.</b> The 4904 × 3280 reference frame assumes square pixels at the sample. Multiply its width in mm by 1000 and divide by 4904 for the unbinned pitch in µm. Multiply that pitch by the binning factor for each output. The target only filters formats.</p>
+<p>
+<b>Planning estimate.</b> With no calibration, the larger of required width ÷ 4896 and required height ÷ 3276 sets the assumed native pitch in mm. These are the smallest native spans across the listed outputs. The table shows one optical field throughout. Coverage checks conservatively allow for up to eight native columns and four rows missing from the listed formats. Verify actual edges, pitch and achievable magnification with a scout scan.</p>
+<details>
+<summary>Separate estimate from a desired rotation step</summary>
+<label for="targetStep">Desired step (°)</label>
+<input id="targetStep" type="number" step="any" min="0.01">
+<p id="driverHint">
+</p>
+</details>
+<p>
+<b>Sample width.</b> For a rotating diameter D in mm and pixel size p in µm, the calculator estimates <b>n = 1000D/p</b> pixels across the rotation envelope. With diameter blank, n equals the full image width in pixels. A smaller envelope can give a larger step. Check edges at all angles on the scanner, especially for off-axis samples.</p>
+<details>
+<summary>Sampling formulas and projection counts</summary>
+<p>
+<b>Practical.</b> The <a href="#manual">manual</a> gives 360° divided by the detector row width. Entering a diameter applies the rule to the occupied width, an estimate motivated by <a href="#rotation">MCT-122</a>. The comparison also shows the full-row value.</p>
+<p>
+<b>Denser.</b> The example in <a href="#rotation">MCT-122</a> distributes approximately πn/2 views over 360°, giving 720°/(πn).</p>
+<p>
+<b>Crowther.</b> The parallel-beam estimate distributes πn/2 independent views over 180°, giving 360°/(πn). This assumes a two-pixel resolution period. It is a theoretical reference for the cone-beam scanner. See <a href="#reconstruction">MN109</a> and the <a href="#crowther">sampling reference</a>.</p>
+<p>Apply the selected format guideline if enabled, then round down to a multiple of the increment. No step below 0.01° is suggested. Treat all values as estimates and verify the available settings on your scanner.</p>
+<p>Estimated intervals = ceiling(scan arc ÷ suggested step). The angular step stays the same for 180°+ and 360°. Time equals intervals × seconds per position, including averaging and movement if entered. This excludes setup and other overhead.</p>
+</details>
+<p class="hint">For the 16 MP formats shown in the 1272 manual. Excludes offset stitching and partial-width scans. Camera position alone cannot determine magnification. The scanner selects its geometry automatically. Pixel size alone does not establish spatial resolution.</p>
+</section>
+<section class="scan-panel foot">
+<h2>Evidence and further reading</h2>
+<h3>Instrument settings and sampling</h3>
+<ul class="refs">
+<li id="manual">
+<a href="manuals/1272_UserManual_v1_2.pdf">SkyScan 1272 User Manual v1.2</a> · pp. 20–21, 40–41 and 46. Geometry, minimum step, scan options and example camera formats.</li>
+<li id="workflow">
+<a href="https://www.bruker.com/content/dam/bruker/int/en/resources/bbio/pci-community/microct-notes/MN056_1272%20workflow.pdf">Bruker MN056 · SkyScan 1272 workflow</a> · pp. 3–7. Transmission, calibration, rotation step, averaging and scan range.</li>
+<li>
+<a href="https://www.bruker.com/content/dam/bruker/int/en/resources/bbio/pci-community/microct-notes/MN062_NRecon%20overview.pdf#page=65">Bruker MN062 · NRecon overview</a> · Footnote 19 identifies the 1K, 2K and 4K binning factors. The 3×3 factor here is inferred from the 1632 × 1092 format in the manual. Check your acquisition log.</li>
+<li id="rotation">
+<a href="https://www.foa.unesp.br/Home/pesquisa/escritoriodeapoioapesquisa/mn122_rotationstep.pdf">Bruker MCT-122 · Rotation step in micro-CT</a> · pp. 2–4. Occupied detector width, practical rule and full-turn example.</li>
+<li id="reconstruction">
+<a href="https://www.foa.unesp.br/Home/pesquisa/escritoriodeapoioapesquisa/mn109---reconstruction-algorithms-and-engines-for-nrecon.pdf">Bruker MN109 · NRecon reconstruction</a> · pp. 4–5. Independent views, 180°+ scans and depletion artifacts.</li>
+<li id="crowther">
+<a href="https://www.nature.com/articles/s43246-022-00267-x">Accelerating error correction in tomographic reconstruction</a> · The Crowther criterion and angular sampling.</li>
+</ul>
+<h3>What the specimen studies measured</h3>
+<p>These studies illustrate specific tradeoffs. None validates a universal scan range for leaves on a SkyScan 1272.</p>
+<ul class="refs">
+<li>
+<a href="https://doi.org/10.1002/jemt.20917">Korte &amp; Porembski (2011)</a> · Untreated leaf samples lost water and moved during imaging. The study examined sample preparation.</li>
+<li>
+<a href="https://doi.org/10.1186/s13007-018-0367-7">Mathers et al. (2018)</a> · The team used sealed, rigid holders and measured leaf airspaces on a GE Phoenix Nanotom. They did not compare scan arcs.</li>
+<li>
+<a href="https://actascientific.com/ASDS/pdf/ASDS-04-0848.pdf">Friedrichsdorf et al. (2020)</a> · Nine rat femurs on a SkyScan 1176. Mean scan time was longer at 360° than at 180° at both 9 and 18 µm/px with a 0.2° step. The small study does not establish equivalence of the two ranges.</li>
+<li>
+<a href="https://pubmed.ncbi.nlm.nih.gov/29576776/">Rovaris et al. (2018)</a> · For 122 teeth on a SkyScan 1174, the authors reconstructed 450 and 900 views from the same full acquisitions. Both protocols differed from histology for lesion depth. This design cannot test drying during a shorter acquisition.</li>
+<li>
+<a href="https://doi.org/10.1007/s10856-017-5942-3">Cengiz et al. (2017)</a> · Across 15 combinations of pixel size and angular step, the measured porosity, pore size and wall thickness of scaffolds varied.</li>
+</ul>
+<p class="note">
+<b>Pilot check.</b> Compare the measurement you plan to report, such as airspace fraction, at the same reconstruction scale and processing settings. A subset of a full scan cannot establish how a separate short acquisition would affect sample motion or dehydration.</p>
+</section>
+</div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand"><div class="footer-logos">
+                <img class="fl-unit" src="https://csi-microscopy.github.io/assets/brand/csi-mark.png" alt="CSI, Center for Scientific Imaging" width="177" height="120">
+                <span class="fl-sep" aria-hidden="true"></span>
+                <a href="https://en.hafakulta.agri.huji.ac.il/" target="_blank" rel="noopener"><img src="https://csi-microscopy.github.io/assets/brand/faculty-agriculture.png" alt="The Robert H Smith Faculty of Agriculture, Food and Environment" width="206" height="240"></a>
+                <a href="https://www.huji.ac.il/" target="_blank" rel="noopener"><img src="https://csi-microscopy.github.io/assets/brand/huji.png" alt="The Hebrew University of Jerusalem" width="133" height="240"></a>
+            </div></div>
+            <p>&copy; 2025 Daniel Waiger · Faculty of Agriculture CSI Microscopy</p>
+            <nav aria-label="Footer">
+                <a href="https://github.com/CSI-Microscopy/Skyscan-1272-MicroCT/blob/main/rotation-step.html"><i class="fa-brands fa-github" aria-hidden="true"></i> Source on GitHub</a>
+                <a href="https://csi-microscopy.github.io/#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/site.js"></script>
+    <script type="module" src="assets/rotation-step/app.js"></script>
+</body>
+</html>

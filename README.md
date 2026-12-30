@@ -3,6 +3,9 @@
 
 ### Quick Start Guide - For detailed instructions, refer to the [SkyScan 1272 User Manual](manuals/1272_UserManual_v1_2.pdf).
 
+### Scan planning
+- [Rotation step calculator](https://csi-microscopy.github.io/Skyscan-1272-MicroCT/rotation-step.html) – compare pixel formats at a fixed field of view, estimate scan time and [rotate a mitten-shaped leaf](https://csi-microscopy.github.io/Skyscan-1272-MicroCT/rotation-step.html#leafDemo) to see why the full rotation diameter matters.
+
 ### Phase contrast enhancement
 - [Phase retrieval on the SkyScan 1272](https://csi-microscopy.github.io/Skyscan-1272-MicroCT/phase-retrieval.html) – teaching page on Paganin phase retrieval (NRecon 2.0+): an interactive simulator that reads a scan `.log` file, a real fly projection, and a GPU case study of full reconstructions comparing phase retrieval with plain smoothing, with the three resulting volumes side by side.
 
@@ -62,6 +65,7 @@
 - Outside the Skyscan software, open a destination folder for every scan in your lab's folder.
 
 #### 8. Set Scanning Parameters
+- Optional planning aid: [Rotation step calculator](https://csi-microscopy.github.io/Skyscan-1272-MicroCT/rotation-step.html). Verify the field of view and pixel size on the scanner.
 - Press the scan button and determine your scanning parameters (rotation step, averaging, random movement, and 360° scanning). Direct the scan to its designated folder and give it a name.
 - If you scan multiple samples or large samples, press: Options => batch/oversize scanning => mark your scans with the mouse while pressing the Ctrl button. Add each scan by repeating this stage.
 
