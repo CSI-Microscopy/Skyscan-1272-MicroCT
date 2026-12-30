@@ -171,7 +171,7 @@ $('reset').onclick=()=>{
     else if(el.type==='checkbox') el.checked=el.defaultChecked;
     else el.value=el.defaultValue;
   }
-  document.querySelectorAll('details').forEach(el=>el.open=false);
+  document.querySelectorAll('details').forEach(el=>{el.open=el.id==='leafDemo';});
   for(const key of Object.keys(formatTimes))delete formatTimes[key];
   refresh(); advice();
 };

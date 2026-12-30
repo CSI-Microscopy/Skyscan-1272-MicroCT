@@ -80,8 +80,9 @@ el('leafNext').onclick=()=>{
   paint();
 };
 
-// A shared link can lead straight to the demonstration without changing
-// the default layout for visitors who just need the calculator.
+el('reset').addEventListener('click',stop);
+
+// A direct link also reopens the demonstration after a manual collapse.
 function revealLeaf(){
   if(location.hash==='#leafDemo'){
     panel.open=true;
